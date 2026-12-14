@@ -1,0 +1,20 @@
+<div class="ul-notify js-ul-notify" data-status="<%= nf.status || 'default' %>" data-index="<%= nf.id %>">
+	<div class="ul-notify__inner">
+		<div class="ul-notify__inner-flex">
+			<div class="ul-notify__msg">
+				<% if (nf.opts.useHtml) {%>
+					<%- nf.text %></div>
+				<% } else {%>
+					<%= nf.text %></div>
+				<% } %>
+			<% if (nf.opts.actions.length) { %>
+				<div class="ul-notify__actions">
+					<% nf.opts.actions.forEach(function (action, index) { %>
+					<button class="<%= btnClass %> ul-notify__actions__action js-ul-notify-action" data-action-index="<%= index %>"><%= action.title %></button>
+					<% }); %>
+				</div>
+			<% } %>
+			<span class="ul-notify__close icon-content-special-cross-big js-ul-notify-close"></span>
+		</div>
+	</div>
+</div>

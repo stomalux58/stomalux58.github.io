@@ -1,0 +1,1 @@
+{"dashboard": {"orderFormErrors": {"email not valid": "Email введен некорректно", "phone not valid": "Ошибка в номере телефона. Укажите его в формате +7 900 000-00-00", "register order error": "Ошибка регистрации заказа", "Validation Error": "Не все поля заполненны", "Products Error": "Ошибка данных заказа"}, "common": {"error happened": "Произошла ошибка"}}}

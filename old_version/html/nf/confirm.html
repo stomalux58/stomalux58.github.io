@@ -1,0 +1,35 @@
+<% function Button(text, role, isMain, color, single) { if (text !== '') {
+%><span
+		class="<%= color %> js-confirm<%= single ? ' ul-single' : '' %>"
+		role="<%= role %>"
+	><%= text %></span
+><% } } %>
+
+<div class="ul-confirm-dialog">
+
+	<% if (hasTitle) { %>
+		<div><p class="ul-dialog-title"><%- title %></p></div>
+	<% } %>
+
+	<% if (hasDesc) { %>
+		<div><p class="ul-dialog-desc lighten"><%- desc %></p></div>
+	<% } %>
+	<% /* Button order is optional */ %>
+	<div class="ul-sp-button">
+		<% 
+			if (invert) {
+				Button(ok, 'ok', true, color, ! hasCancel);
+				if (hasCancel) {
+					Button(cancel, 'cancel', false, 'ul-button-blueSecondary');
+				}
+			} else {
+				if (hasCancel) {
+					Button(cancel, 'cancel', false, 'ul-button-blueSecondary');
+				}
+				Button(ok, 'ok', true, color, ! hasCancel);
+			}
+			
+		%>
+	</div>
+	
+</div>

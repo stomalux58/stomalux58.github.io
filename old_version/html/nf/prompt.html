@@ -1,0 +1,42 @@
+<% function Button(text, role, isMain, color, single) { if (text !== '') {
+%><span
+		class="<%= color %> js-confirm<%= single ? ' ul-single' : '' %>"
+		role="<%= role %>"
+	><%= text %></span
+><% } } %>
+<div class="ul-confirm-dialog ul-prompt-dialog">
+	<% if (typeof(title) === 'string') { %>
+		<div><p class="ul-dialog-title"><%- title %></p></div>
+	<% } %>
+	
+	<% if (typeof(text) === 'string') { %>
+		<div><p class="ul-dialog-desc lighten"><%- text %></p></div>
+	<% } %>
+	<div class="ul-sp-field ul-prompt-dialog-field js-prompt-field">
+		<% if (typeof(label) === 'string') { %>
+			<label class="ul-prompt-input-label"><%- label %></label>
+		<% } %>
+		<input type="text" class="ul-tf js-prompt-input" <%- (typeof(placeholder) === 'string') ? 'placeholder="' + placeholder + '" ' : '' %> >
+		<% if (typeof(description) === 'string') { %>
+			<p class="ul-prompt-input-description"><%- description %></p>
+		<% } %>
+	</div>
+	
+	<% /* Порядок кнопок может задаваться */ %>
+	
+	<div class="ul-sp-button ul-prompt-button">
+		<%
+			if (invert) {
+				Button(ok, 'ok', true, color, ! hasCancel);
+				if (hasCancel) {
+					Button(cancel, 'cancel', false, 'ul-button-blueSecondary');
+				}
+			} else {
+				if (hasCancel) {
+					Button(cancel, 'cancel', false, 'ul-button-blueSecondary');
+				}
+				Button(ok, 'ok', true, color, ! hasCancel);
+			}
+		%>
+	</div>
+</div>
